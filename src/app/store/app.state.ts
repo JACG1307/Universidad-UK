@@ -1,4 +1,4 @@
-﻿import { Book } from '../services/book-api.service'
+﻿import type { Book } from '../models/book.model'
 
 export interface AppState {
   readingNow: Book[]

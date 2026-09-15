@@ -71,6 +71,20 @@ const routes: Routes = [
         (m) => m.FavoritesModule,
       ),
   },
+  {
+    path: 'firebase',
+    loadChildren: () =>
+      import('~/app/firebase/firebase.module').then(
+        (m) => m.FirebaseModule,
+      ),
+  },
+  {
+    path: 'native-features',
+    loadChildren: () =>
+      import('~/app/native-features/native-features.module').then(
+        (m) => m.NativeFeaturesModule,
+      ),
+  },
 ]
 
 @NgModule({

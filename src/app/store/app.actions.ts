@@ -1,5 +1,8 @@
-﻿import { createAction, props } from '@ngrx/store'
-import { Book } from '../services/book-api.service'
+﻿import {
+  createAction,
+  props,
+} from '@ngrx/store'
+import type { Book } from '../models/book.model'
 
 export const readNow = createAction(
   '[Favorites] Read Now',
