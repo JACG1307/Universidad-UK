@@ -28,6 +28,10 @@ const routes: Routes = [
     path: 'tasks',
     loadChildren: () => import('~/app/tasks/tasks.module').then((m) => m.TasksModule),
   },
+  {
+    path: 'products',
+    loadChildren: () => import('~/app/products/products.module').then((m) => m.ProductsModule),
+  },
 ]
 
 @NgModule({
