@@ -1,18 +1,27 @@
-import { Component, OnInit } from '@angular/core'
+﻿import { Component, OnInit } from '@angular/core'
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
 import { Application } from '@nativescript/core'
+
+import { UserSettingsService } from '../services/user-settings.service'
 
 @Component({
   selector: 'Settings',
   templateUrl: './settings.component.html',
 })
 export class SettingsComponent implements OnInit {
-  constructor() {
-    // Use the component constructor to inject providers.
-  }
+  username = ''
+
+  constructor(
+    private userSettingsService: UserSettingsService,
+  ) {}
 
   ngOnInit(): void {
-    // Init your component properties here.
+    this.username = this.userSettingsService.getUsername()
+  }
+
+  saveUsername(): void {
+    this.userSettingsService.saveUsername(this.username)
+    this.username = this.userSettingsService.getUsername()
   }
 
   onDrawerButtonTap(): void {

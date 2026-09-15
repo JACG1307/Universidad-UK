@@ -1,4 +1,4 @@
-<RadSideDrawer [drawerTransition]="sideDrawerTransition">
+﻿<RadSideDrawer [drawerTransition]="sideDrawerTransition">
   <GridLayout tkDrawerContent rows="auto, *" class="nt-drawer__content">
     <StackLayout row="0" class="nt-drawer__header">
       <Image class="nt-drawer__header-image fas t-36" src="font://&#xf2bd;"></Image>
@@ -8,6 +8,7 @@
 
     <ScrollView row="1" class="nt-drawer__body">
       <StackLayout>
+
         <GridLayout
           columns="auto, *"
           class="nt-drawer__list-item"
@@ -68,6 +69,26 @@
           <Label col="1" text="Productos" class="p-r-10"></Label>
         </GridLayout>
 
+        <GridLayout
+          columns="auto, *"
+          class="nt-drawer__list-item"
+          [class.-selected]="isComponentSelected('/library')"
+          (tap)="onNavItemTap('/library')"
+        >
+          <Label col="0" text="&#xf02d;" class="nt-icon fas"></Label>
+          <Label col="1" text="Biblioteca" class="p-r-10"></Label>
+        </GridLayout>
+
+        <GridLayout
+          columns="auto, *"
+          class="nt-drawer__list-item"
+          [class.-selected]="isComponentSelected('/favorites')"
+          (tap)="onNavItemTap('/favorites')"
+        >
+          <Label col="0" text="&#xf004;" class="nt-icon fas"></Label>
+          <Label col="1" text="Favoritos" class="p-r-10"></Label>
+        </GridLayout>
+
         <StackLayout class="hr"></StackLayout>
 
         <GridLayout
@@ -79,6 +100,7 @@
           <Label col="0" text="&#xf013;" class="nt-icon fas"></Label>
           <Label col="1" text="Settings" class="p-r-10"></Label>
         </GridLayout>
+
       </StackLayout>
     </ScrollView>
   </GridLayout>
