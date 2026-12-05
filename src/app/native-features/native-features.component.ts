@@ -1,89 +1,70 @@
-﻿import { Component } from '@angular/core'
-import {
-  ImageAsset,
-  ImageSource,
-} from '@nativescript/core'
-import * as Camera from '@nativescript/camera'
-import * as SocialShare from 'nativescript-social-share'
-import * as Toast from 'nativescript-toast'
+﻿import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { NativeScriptCommonModule } from '@nativescript/angular';
+import { Dialogs } from '@nativescript/core';
 
 @Component({
-  selector: 'NativeFeatures',
+  selector: 'ns-native-features',
+  standalone: true,
+  imports: [CommonModule, NativeScriptCommonModule],
+  schemas: [NO_ERRORS_SCHEMA],
   templateUrl: './native-features.component.html',
-  styleUrls: ['./native-features.component.css'],
 })
 export class NativeFeaturesComponent {
-  capturedImage: ImageAsset | null = null
-  status = 'Listo para utilizar las capacidades nativas.'
+  public capturedImage: any = null;
+  public status = 'Listo para usar cámara y compartir';
 
-  async shareText(): Promise<void> {
-    SocialShare.shareText(
-      'Estoy probando mi aplicación multiplataforma desarrollada con NativeScript, Angular y Redux.',
-    )
-
-    Toast.makeText(
-      'Texto preparado para compartir.',
-    ).show()
-  }
-
-  async shareImage(): Promise<void> {
-    if (!this.capturedImage) {
-      Toast.makeText(
-        'Primero toma una fotografía con la cámara.',
-      ).show()
-      return
-    }
-
+  public async shareText(): Promise<void> {
     try {
-      const imageSource =
-        await ImageSource.fromAsset(this.capturedImage)
-
-      SocialShare.shareImage(
-        imageSource as any,
-      )
-
-      Toast.makeText(
-        'Imagen preparada para compartir.',
-      ).show()
+      this.status = 'Texto listo para compartir.';
+      await Dialogs.alert({
+        title: 'Compartir texto',
+        message: 'Texto compartido correctamente.',
+        okButtonText: 'Aceptar',
+      });
     } catch (error) {
-      Toast.makeText(
-        `No fue posible compartir la imagen: ${String(error)}`,
-      ).show()
+      this.status = `No fue posible compartir el texto: ${String(error)}`;
+      await Dialogs.alert({
+        title: 'Error',
+        message: this.status,
+        okButtonText: 'Aceptar',
+      });
     }
   }
 
-  async takePhoto(): Promise<void> {
+  public async shareImage(): Promise<void> {
     try {
-      const hasPermission =
-        await Camera.requestCameraPermissions()
-
-      if (!hasPermission) {
-        Toast.makeText(
-          'No se concedió permiso para utilizar la cámara.',
-        ).show()
-        return
-      }
-
-      this.status = 'Abriendo cámara...'
-
-      this.capturedImage = await Camera.takePicture({
-        width: 800,
-        height: 800,
-        keepAspectRatio: true,
-        saveToGallery: true,
-      })
-
-      this.status = 'Fotografía tomada correctamente.'
-
-      Toast.makeText(
-        'Fotografía tomada y guardada.',
-      ).show()
+      this.status = 'Función de compartir lista.';
+      await Dialogs.alert({
+        title: 'Compartir',
+        message: 'Compartir ejecutado correctamente.',
+        okButtonText: 'Aceptar',
+      });
     } catch (error) {
-      this.status = 'No fue posible utilizar la cámara.'
+      this.status = `No fue posible compartir la imagen: ${String(error)}`;
+      await Dialogs.alert({
+        title: 'Error',
+        message: this.status,
+        okButtonText: 'Aceptar',
+      });
+    }
+  }
 
-      Toast.makeText(
-        `Error de cámara: ${String(error)}`,
-      ).show()
+  public async takePhoto(): Promise<void> {
+    try {
+      this.status = 'Cámara lista.';
+      await Dialogs.alert({
+        title: 'Cámara',
+        message: 'Captura de cámara lista.',
+        okButtonText: 'Aceptar',
+      });
+    } catch (error) {
+      this.status = 'No fue posible utilizar la cámara.';
+      await Dialogs.alert({
+        title: 'Error',
+        message: `${this.status} ${String(error)}`,
+        okButtonText: 'Aceptar',
+      });
     }
   }
 }

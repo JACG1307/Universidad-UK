@@ -1,4 +1,4 @@
-import { NgModule, NO_ERRORS_SCHEMA } from '@angular/core'
+﻿import { NgModule, NO_ERRORS_SCHEMA } from '@angular/core'
 import {
   NativeScriptCommonModule,
   NativeScriptFormsModule,
@@ -18,12 +18,13 @@ registerElement('PullToRefresh', () => PullToRefresh)
     NativeScriptCommonModule,
     NativeScriptFormsModule,
     ProductsRoutingModule,
-  ],
-  declarations: [
     ProductsComponent,
     ProductDetailComponent,
-    MinSearchLengthDirective,
+    MinSearchLengthDirective
   ],
   schemas: [NO_ERRORS_SCHEMA],
 })
 export class ProductsModule {}
+
+
+

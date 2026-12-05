@@ -1,7 +1,9 @@
-﻿import { Component, OnInit } from '@angular/core'
+﻿import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { Component, OnInit } from '@angular/core'
 import { FirebaseService } from '../services/firebase.service'
 
 @Component({
+  schemas: [NO_ERRORS_SCHEMA],
   selector: 'Firebase',
   templateUrl: './firebase.component.html',
   styleUrls: ['./firebase.component.css'],
@@ -38,3 +40,4 @@ export class FirebaseComponent implements OnInit {
     await this.loadFirebase()
   }
 }
+

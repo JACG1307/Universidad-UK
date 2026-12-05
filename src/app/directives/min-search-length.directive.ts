@@ -1,8 +1,7 @@
-import { Directive, forwardRef } from '@angular/core'
+﻿import { Directive, forwardRef } from '@angular/core'
 import {
   AbstractControl,
   NG_VALIDATORS,
-  ValidationErrors,
   Validator,
 } from '@angular/forms'
 
@@ -17,7 +16,7 @@ import {
   ],
 })
 export class MinSearchLengthDirective implements Validator {
-  validate(control: AbstractControl): ValidationErrors | null {
+  validate(control: AbstractControl): { [key: string]: any } | null {
     const value = control.value || ''
 
     if (value.length > 0 && value.length < 3) {
@@ -29,3 +28,5 @@ export class MinSearchLengthDirective implements Validator {
     return null
   }
 }
+
+

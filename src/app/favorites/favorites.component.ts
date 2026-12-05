@@ -1,4 +1,5 @@
-﻿import { Component, OnInit } from '@angular/core'
+﻿import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { Component, OnInit } from '@angular/core'
 import {
   Book,
 } from '../services/book-api.service'
@@ -8,6 +9,7 @@ import { readNow } from '../store/app.actions'
 import { AppState } from '../store/app.state'
 
 @Component({
+  schemas: [NO_ERRORS_SCHEMA],
   selector: 'Favorites',
   templateUrl: './favorites.component.html',
 })
@@ -36,3 +38,4 @@ export class FavoritesComponent implements OnInit {
     this.store.dispatch(readNow({ book }))
   }
 }
+

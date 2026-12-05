@@ -1,11 +1,17 @@
-import { Component, OnInit } from '@angular/core'
-import { RouterExtensions } from '@nativescript/angular'
+import { Component, OnInit, NO_ERRORS_SCHEMA } from '@angular/core'
+import {
+  NativeScriptCommonModule,
+  NativeScriptFormsModule,
+  RouterExtensions,
+} from '@nativescript/angular'
 import { Dialogs } from '@nativescript/core'
-import * as Toast from 'nativescript-toast'
 import { Product, ProductService } from './product.service'
 
 @Component({
   selector: 'Products',
+  standalone: true,
+  imports: [NativeScriptCommonModule, NativeScriptFormsModule],
+  schemas: [NO_ERRORS_SCHEMA],
   templateUrl: './products.component.html',
   styleUrls: ['./products.component.css'],
 })
@@ -53,7 +59,11 @@ export class ProductsComponent implements OnInit {
 
       pullRefresh.refreshing = false
 
-      Toast.makeText(`Nuevo producto: ${newProduct.name}`).show()
+      Dialogs.alert({
+        title: 'Actualizado',
+        message: `Nuevo producto: ${newProduct.name}`,
+        okButtonText: 'Aceptar',
+      })
     }, 800)
   }
 
@@ -67,13 +77,21 @@ export class ProductsComponent implements OnInit {
       if (result && result !== 'Cancelar') {
         product.category = result
 
-        Toast.makeText(`Categoría actualizada: ${result}`).show()
+        Dialogs.alert({
+          title: 'Categoría actualizada',
+          message: `Categoría actualizada: ${result}`,
+          okButtonText: 'Aceptar',
+        })
       }
     })
   }
 
   onLongPress(product: Product): void {
-    Toast.makeText(`Producto seleccionado: ${product.name}`).show()
+    Dialogs.alert({
+      title: 'Selección',
+      message: `Producto seleccionado: ${product.name}`,
+      okButtonText: 'Aceptar',
+    })
   }
 
   animateButton(args: any): void {

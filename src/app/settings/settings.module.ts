@@ -12,10 +12,11 @@ import { SettingsComponent } from './settings.component'
     NativeScriptCommonModule,
     NativeScriptFormsModule,
     SettingsRoutingModule,
-  ],
-  declarations: [
-    SettingsComponent,
+    SettingsComponent
   ],
   schemas: [NO_ERRORS_SCHEMA],
 })
 export class SettingsModule {}
+
+
+

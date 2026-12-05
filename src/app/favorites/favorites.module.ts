@@ -8,10 +8,11 @@ import { FavoritesComponent } from './favorites.component'
   imports: [
     NativeScriptCommonModule,
     FavoritesRoutingModule,
-  ],
-  declarations: [
-    FavoritesComponent,
+    FavoritesComponent
   ],
   schemas: [NO_ERRORS_SCHEMA],
 })
 export class FavoritesModule {}
+
+
+

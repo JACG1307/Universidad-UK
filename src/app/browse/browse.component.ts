@@ -1,8 +1,10 @@
+﻿import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { Component, OnInit } from '@angular/core'
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
 import { Application } from '@nativescript/core'
 
 @Component({
+  schemas: [NO_ERRORS_SCHEMA],
   selector: 'Browse',
   templateUrl: './browse.component.html',
 })
@@ -20,3 +22,4 @@ export class BrowseComponent implements OnInit {
     sideDrawer.showDrawer()
   }
 }
+

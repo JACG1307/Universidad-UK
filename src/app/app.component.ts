@@ -1,51 +1,72 @@
-import { Component, OnInit } from '@angular/core'
-import { NavigationEnd, Router } from '@angular/router'
-import { RouterExtensions } from '@nativescript/angular'
+﻿import { Component, NO_ERRORS_SCHEMA, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { NavigationEnd, Router } from '@angular/router';
+import {
+  NativeScriptCommonModule,
+  NativeScriptRouterModule,
+  RouterExtensions,
+} from '@nativescript/angular';
 import {
   DrawerTransitionBase,
   RadSideDrawer,
   SlideInOnTopTransition,
-} from 'nativescript-ui-sidedrawer'
-import { filter } from 'rxjs/operators'
-import { Application } from '@nativescript/core'
+} from 'nativescript-ui-sidedrawer';
+import { NativeScriptUISideDrawerModule } from 'nativescript-ui-sidedrawer/angular';
+import { filter } from 'rxjs/operators';
+import { Application, isAndroid } from '@nativescript/core';
 
 @Component({
   selector: 'ns-app',
+  standalone: true,
+  imports: [
+    CommonModule,
+    NativeScriptCommonModule,
+    NativeScriptRouterModule,
+    NativeScriptUISideDrawerModule,
+  ],
+  schemas: [NO_ERRORS_SCHEMA],
   templateUrl: 'app.component.html',
 })
 export class AppComponent implements OnInit {
-  private _activatedUrl: string
-  private _sideDrawerTransition: DrawerTransitionBase
+  private _activatedUrl: string;
+  private _sideDrawerTransition: DrawerTransitionBase;
+  public drawerIconRes = 'res://ic_tasks_menu';
+  public androidPlatformLabel = '';
 
-  constructor(private router: Router, private routerExtensions: RouterExtensions) {
-    // Use the component constructor to inject services.
-  }
+  constructor(private router: Router, private routerExtensions: RouterExtensions) {}
 
   ngOnInit(): void {
-    this._activatedUrl = '/home'
-    this._sideDrawerTransition = new SlideInOnTopTransition()
+    this._activatedUrl = '/tasks/inicio';
+    this._sideDrawerTransition = new SlideInOnTopTransition();
+
+    if (isAndroid) {
+      this.androidPlatformLabel = 'Android';
+    }
 
     this.router.events
       .pipe(filter((event: any) => event instanceof NavigationEnd))
-      .subscribe((event: NavigationEnd) => (this._activatedUrl = event.urlAfterRedirects))
+      .subscribe((event: NavigationEnd) => (this._activatedUrl = event.urlAfterRedirects));
   }
 
   get sideDrawerTransition(): DrawerTransitionBase {
-    return this._sideDrawerTransition
+    return this._sideDrawerTransition;
   }
 
-  isComponentSelected(url: string): boolean {
-    return this._activatedUrl === url
+  public isComponentSelected(url: string): boolean {
+    return this._activatedUrl === url || this._activatedUrl.startsWith(url + '/');
   }
 
-  onNavItemTap(navItemRoute: string): void {
+  public onNavItemTap(navItemRoute: string): void {
     this.routerExtensions.navigate([navItemRoute], {
       transition: {
         name: 'fade',
       },
-    })
+    });
 
-    const sideDrawer = <RadSideDrawer>Application.getRootView()
-    sideDrawer.closeDrawer()
+    const sideDrawer = <RadSideDrawer>Application.getRootView();
+    if (sideDrawer && sideDrawer.closeDrawer) {
+      sideDrawer.closeDrawer();
+    }
   }
 }
+

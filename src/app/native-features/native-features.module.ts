@@ -8,12 +8,13 @@ import { NativeFeaturesComponent } from './native-features.component'
   imports: [
     NativeScriptCommonModule,
     NativeFeaturesRoutingModule,
-  ],
-  declarations: [
-    NativeFeaturesComponent,
+    NativeFeaturesComponent
   ],
   schemas: [
     NO_ERRORS_SCHEMA,
   ],
 })
 export class NativeFeaturesModule {}
+
+
+

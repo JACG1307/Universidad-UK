@@ -12,10 +12,11 @@ import { LibraryComponent } from './library.component'
     NativeScriptCommonModule,
     NativeScriptFormsModule,
     LibraryRoutingModule,
-  ],
-  declarations: [
-    LibraryComponent,
+    LibraryComponent
   ],
   schemas: [NO_ERRORS_SCHEMA],
 })
 export class LibraryModule {}
+
+
+

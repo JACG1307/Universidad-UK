@@ -1,7 +1,7 @@
-﻿import { firebase } from '@nativescript/firebase-core'
+﻿import { Dialogs } from '@nativescript/core';
+import { firebase } from '@nativescript/firebase-core'
 import '@nativescript/firebase-messaging'
 import { Injectable } from '@angular/core'
-import * as Toast from 'nativescript-toast'
 
 @Injectable({
   providedIn: 'root',
@@ -29,7 +29,7 @@ export class FirebaseService {
           message?.notification?.body ||
           'Nueva notificación recibida'
 
-        Toast.makeText(`${title}: ${body}`).show()
+        Dialogs.alert({ title: "Firebase", message: `${title}: ${body}`, okButtonText: "Aceptar" })
       })
 
     this.initialized = true
@@ -43,3 +43,4 @@ export class FirebaseService {
     return firebase().messaging().getToken()
   }
 }
+

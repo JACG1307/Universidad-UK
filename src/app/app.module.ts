@@ -14,6 +14,7 @@ import { appReducer } from './store/app.reducer'
     AppRoutingModule,
     NativeScriptModule,
     NativeScriptUISideDrawerModule,
+    AppComponent
   ],
   providers: [
     provideHttpClient(),
@@ -21,7 +22,9 @@ import { appReducer } from './store/app.reducer'
       app: appReducer,
     }),
   ],
-  declarations: [AppComponent],
   schemas: [NO_ERRORS_SCHEMA],
 })
 export class AppModule {}
+
+
+

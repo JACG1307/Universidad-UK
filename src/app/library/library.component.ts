@@ -1,4 +1,5 @@
-﻿import { Component, OnInit } from '@angular/core'
+﻿import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { Component, OnInit } from '@angular/core'
 import {
   Book,
   BookApiService,
@@ -6,6 +7,7 @@ import {
 import { FavoritesService } from '../services/favorites.service'
 
 @Component({
+  schemas: [NO_ERRORS_SCHEMA],
   selector: 'Library',
   templateUrl: './library.component.html',
 })
@@ -49,3 +51,4 @@ export class LibraryComponent implements OnInit {
     return this.favoritesService.isFavorite(book)
   }
 }
+

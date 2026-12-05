@@ -8,12 +8,13 @@ import { FirebaseComponent } from './firebase.component'
   imports: [
     NativeScriptCommonModule,
     FirebaseRoutingModule,
-  ],
-  declarations: [
-    FirebaseComponent,
+    FirebaseComponent
   ],
   schemas: [
     NO_ERRORS_SCHEMA,
   ],
 })
 export class FirebaseModule {}
+
+
+

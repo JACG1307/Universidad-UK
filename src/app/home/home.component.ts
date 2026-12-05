@@ -1,4 +1,5 @@
-﻿import { Component, OnInit } from '@angular/core'
+﻿import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { Component, OnInit } from '@angular/core'
 import { Store } from '@ngrx/store'
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
 import { Application } from '@nativescript/core'
@@ -9,6 +10,7 @@ import { AppState } from '../store/app.state'
 import { selectReadingNow } from '../store/app.selectors'
 
 @Component({
+  schemas: [NO_ERRORS_SCHEMA],
   selector: 'Home',
   templateUrl: './home.component.html',
 })
@@ -29,3 +31,4 @@ export class HomeComponent implements OnInit {
     sideDrawer.showDrawer()
   }
 }
+
