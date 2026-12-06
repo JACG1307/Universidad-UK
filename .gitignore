@@ -2,3 +2,16 @@
 platforms/
 hooks/
 .DS_Store
+node_modules/
+platforms/
+hooks/
+.DS_Store
+*.log
+npm-debug.log*
+node_modules/
+platforms/
+hooks/
+.vscode/
+test-results/
+etapa-2-modulo-2/
+*.log

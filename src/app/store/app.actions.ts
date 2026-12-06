@@ -1,14 +1,17 @@
-﻿import {
-  createAction,
-  props,
-} from '@ngrx/store'
-import type { Book } from '../models/book.model'
+﻿import { createAction, props } from '@ngrx/store';
+import { AppItem } from '../services/api.service';
 
-export const readNow = createAction(
-  '[Favorites] Read Now',
-  props<{ book: Book }>(),
-)
+export const toggleFavorite = createAction(
+  '[Items] Toggle Favorite',
+  props<{ item: AppItem }>()
+);
 
-export const clearReadingNow = createAction(
-  '[Home] Clear Reading Now',
-)
+export const readNowItem = createAction(
+  '[Favorites] Read Now Item',
+  props<{ item: AppItem }>()
+);
+
+export const removeReadingNow = createAction(
+  '[Home] Remove Reading Now',
+  props<{ itemId: number }>()
+);
